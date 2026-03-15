@@ -9,10 +9,20 @@ Investigate production incidents by checking local git history and optionally Se
 
 ## Configuration
 
-The skill uses these defaults (override via env vars or CLAUDE.md):
-- **Repo path**: current working directory (or `LOCAL_REPO_PATH`)
-- **Production branch**: `main` (or `PRODUCTION_BRANCH` — e.g. `stable`, `production`, `release`)
-- **Sentry**: optional — set `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT` to enable
+Add the following to your project's `CLAUDE.md` so the skill knows your setup:
+
+```markdown
+## Incident Investigation Config
+- Local repo: /path/to/your/repo
+- Production branch: stable
+- Sentry org: your-org (optional)
+- Sentry project: your-project (optional)
+```
+
+**Defaults** (if not configured):
+- **Repo path**: current working directory
+- **Production branch**: `main`
+- **Sentry**: disabled (enable by adding org/project/token)
 
 ## How It Works
 
